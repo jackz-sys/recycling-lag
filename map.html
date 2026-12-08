@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mining and biodiversity map | The Recycling Lag</title>
+<meta name="description" content="Where energy-transition minerals are mined, overlaid on biodiversity hotspots, with case studies.">
+<meta property="og:title" content="Mining and biodiversity map | The Recycling Lag">
+<meta property="og:description" content="Where energy-transition minerals are mined, overlaid on biodiversity hotspots, with case studies.">
+<meta name="theme-color" content="#eef2f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='6' fill='%2315212a'/%3E%3Cpath d='M5 25C11 25 12 10 18 10' fill='none' stroke='%23e0952c' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M13 25C19 25 20 10 27 10' fill='none' stroke='%232eae9a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/vendor/d3.min.js" defer></script>
+<script src="assets/js/refs.js" defer></script>
+<script src="assets/js/common.js" defer></script>
+<script src="assets/vendor/topojson-client.min.js" defer></script>
+<script src="assets/geo/world-110m.js" defer></script>
+<script src="assets/geo/hotspots.js" defer></script>
+<script src="assets/js/map-data.js" defer></script>
+<script src="assets/js/map.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="wordmark" href="index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 17.5C8 17.5 10 3 16.5 3" fill="none" stroke="var(--mined)" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 17.5C19 17.5 21 3 27.5 3" fill="none" stroke="var(--recycled)" stroke-width="2.4" stroke-linecap="round"/><path d="M1.5 17.5H32.5" stroke="var(--axis)" stroke-width="1.2"/></svg><span>The Recycling Lag</span></a>
+<nav class="site-nav" aria-label="Main"><a href="simulator.html">Simulator</a><a href="teardown.html">Teardown</a><a href="map.html" aria-current="page">Mining map</a><a href="sources.html">Sources and methods</a><button class="theme-toggle" type="button">Theme: auto</button></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="page-head">
+  <h1 class="page-title">Where the minerals come from</h1>
+  <p class="lede">Mine production by country in 2025 for six energy-transition minerals, from the U.S. Geological Survey, over Conservation International’s 35 biodiversity hotspots, with places where the cost of supply has been measured.</p>
+</div>
+<div class="tiles" id="mineralTiles" role="radiogroup" aria-label="Mineral"></div>
+<div class="map-layout" style="margin-top:18px">
+  <div class="map-col">
+  <section class="panel" aria-labelledby="mapH">
+    <div class="panel-head">
+      <div><h2 id="mapH">Lithium</h2><p class="small" id="mapSub"></p></div>
+      <div class="panel-tools">
+        <label class="check" style="margin:0"><input type="checkbox" id="hsToggle" checked><span>Biodiversity hotspots</span></label>
+        <button type="button" class="btn" data-export="map"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3.2-3.2M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</button>
+      </div>
+    </div>
+    <div class="map-wrap" id="map"></div>
+    <div class="map-legend" id="mapLegend"></div>
+    <p class="chart-note">Hotspots are regions with at least 1,500 endemic plant species that have lost at least 70% of their original habitat (<a class="cite" href="sources.html#ci2011" data-ref="ci2011" aria-haspopup="dialog">Conservation International, 2011</a>). Country shapes: <a class="cite" href="sources.html#naturalearth" data-ref="naturalearth" aria-haspopup="dialog">Natural Earth</a>.</p>
+  </section>
+  <section class="panel" aria-labelledby="caseH">
+    <h2 id="caseH">Case studies</h2>
+    <div class="case-grid">
+      <ul class="case-list" id="cases"></ul>
+      <div class="case-detail" id="caseDetail"><p class="small">Select a case study or a pink pin on the map.</p></div>
+    </div>
+  </section>
+  </div>
+  <div>
+    <section class="panel" aria-labelledby="prodH">
+      <h2 id="prodH">Top producers</h2>
+      <p class="small" id="prodSub" style="margin:4px 0 0"></p>
+      <div class="conc" id="conc"></div>
+      <div class="hbars stack" id="prodBars"></div>
+      <p class="chart-note">HHI is the Herfindahl–Hirschman index, the sum of squared market shares (in percent) of the listed countries; above 2,500 counts as highly concentrated.</p>
+      <details class="table-view"><summary>Show all countries</summary><div id="prodTable"></div></details>
+    </section>
+  </div>
+</div>
+<section class="panel" aria-labelledby="globalH" style="margin-top:18px">
+  <h2 id="globalH">Mining and biodiversity, worldwide</h2>
+  <div class="global-stats" id="globalStats"></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div>
+<p>Companion to the research paper <cite>Can Renewable Energy Technologies Become Truly Renewable? Recycling, Mineral Demand, and Mining Threats to Biodiversity</cite> by Jack Zawadzki, Tulane University, December 2026.</p>
+<p>The models here are deliberately simple and meant for exploring the argument, not for forecasting. Every parameter and figure is sourced on the <a href="sources.html">sources and methods</a> page.</p>
+</div>
+<div>
+<p>Data: USGS Mineral Commodity Summaries 2026; IEA Global EV Outlook 2026; IEA PVPS Snapshot 2026; NREL PV_ICE; Argonne GREET; IEA Wind 15 MW reference turbine; Conservation International biodiversity hotspots; Natural Earth.</p>
+</div>
+</div></footer>
+</body>
+</html>

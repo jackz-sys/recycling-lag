@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Recycling Lag: can renewable energy become truly renewable?</title>
+<meta name="description" content="Interactive companion to a research paper on recycling, mineral demand and mining threats to biodiversity.">
+<meta property="og:title" content="The Recycling Lag: can renewable energy become truly renewable?">
+<meta property="og:description" content="Interactive companion to a research paper on recycling, mineral demand and mining threats to biodiversity.">
+<meta name="theme-color" content="#eef2f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='6' fill='%2315212a'/%3E%3Cpath d='M5 25C11 25 12 10 18 10' fill='none' stroke='%23e0952c' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M13 25C19 25 20 10 27 10' fill='none' stroke='%232eae9a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/vendor/d3.min.js" defer></script>
+<script src="assets/js/refs.js" defer></script>
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="wordmark" href="index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 17.5C8 17.5 10 3 16.5 3" fill="none" stroke="var(--mined)" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 17.5C19 17.5 21 3 27.5 3" fill="none" stroke="var(--recycled)" stroke-width="2.4" stroke-linecap="round"/><path d="M1.5 17.5H32.5" stroke="var(--axis)" stroke-width="1.2"/></svg><span>The Recycling Lag</span></a>
+<nav class="site-nav" aria-label="Main"><a href="simulator.html">Simulator</a><a href="teardown.html">Teardown</a><a href="map.html">Mining map</a><a href="sources.html">Sources and methods</a><button class="theme-toggle" type="button">Theme: auto</button></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="heroH">
+  <div>
+    <h1 class="hero-sentence" id="heroH">Build <span class="scrub" data-key="ratio">10×</span> as many solar panels this year as <span class="scrub" data-key="life">25 years</span> ago, and recycling every one of the old panels still covers at most <span class="result" id="heroResult">10%</span> of the material the new ones need.</h1>
+    <p class="hero-sub">That is <strong id="heroGrowth">9.6%</strong> growth a year, sustained over one <span id="heroLife">25-year</span> lifetime. <span id="heroThreshold"></span></p>
+    <p class="hero-hint">Drag the underlined numbers, use the arrow keys on them, or use the sliders.</p>
+  </div>
+  <figure class="panel hero-figure" style="margin:0">
+    <figcaption class="figcap">Material needed for new panels each year, this year = 100. Perfect recycling, every panel lasting exactly one lifetime.</figcaption>
+    <div class="legend" aria-hidden="true"><span class="key"><span class="sw" style="background:var(--recycled);opacity:.55"></span>Can come from recycling</span><span class="key"><span class="sw" style="background:var(--mined);opacity:.5"></span>Must be mined</span></div>
+    <div class="chart" id="heroChart"></div>
+    <div class="hero-sliders">
+      <div class="control"><label for="sRatio"><span>Growth over one lifetime</span><output id="sRatioOut">10×</output></label><input type="range" id="sRatio" min="1" max="30" step="0.5" value="10"></div>
+      <div class="control"><label for="sLife"><span>Panel lifetime</span><output id="sLifeOut">25 years</output></label><input type="range" id="sLife" min="3" max="60" step="1" value="25"></div>
+    </div>
+  </figure>
+</section>
+
+<section class="tools-list" aria-label="Tools">
+  <article class="tool-entry">
+    <h2><a href="simulator.html">Recycling-lag simulator</a></h2>
+    <p class="q">How much of future demand can recycling actually meet?</p>
+    <p class="d">A year-by-year material flow model for lithium and cobalt in EV batteries, neodymium in wind magnets, five solar module materials and steel. Change growth, lifetimes, reuse and recycling rates, and compare the result with published studies.</p>
+    <a class="go" href="simulator.html">Open the simulator</a>
+  </article>
+  <article class="tool-entry">
+    <h2><a href="teardown.html">Product teardown</a></h2>
+    <p class="q">What is inside a battery pack, a solar module and a 15 MW turbine?</p>
+    <p class="d">Material-by-material breakdowns from Argonne GREET, NREL PV_ICE and the IEA 15 MW reference turbine, with what gets recovered today and the recycling methods being developed.</p>
+    <a class="go" href="teardown.html">Open the teardown</a>
+  </article>
+  <article class="tool-entry">
+    <h2><a href="map.html">Mining and biodiversity map</a></h2>
+    <p class="q">Where do the minerals come from, and what lives there?</p>
+    <p class="d">2025 mine production by country for six minerals from the USGS, overlaid on the world’s biodiversity hotspots, with case studies from the Atacama to the deep Pacific.</p>
+    <a class="go" href="map.html">Open the map</a>
+  </article>
+</section>
+
+<section class="argument" aria-labelledby="argH">
+  <div>
+    <h2 id="argH">The argument in brief</h2>
+    <div class="prose" style="margin-top:12px"><p>Metals are not burned like fuel, so in principle they can circulate forever. In practice, recycled supply is capped by what retires, and what retires was built one product lifetime ago, when these industries were a fraction of their current size. Until growth slows, mining remains the main source of material, which makes where and how we mine a biodiversity question for the next few decades.</p></div>
+  </div>
+  <ul class="findings">
+    <li>Only 18 of 60 metals had end-of-life recycling rates above 50%, and rare earths were below 1% (<a class="cite" href="sources.html#graedel2011" data-ref="graedel2011" aria-haspopup="dialog">Graedel et al., 2011</a>; <a class="cite" href="sources.html#binnemans2013" data-ref="binnemans2013" aria-haspopup="dialog">Binnemans et al., 2013</a>).</li>
+    <li>A high recycling rate does not mean high recycled content. When demand grows faster than products retire, most new material still has to be mined (<a class="cite" href="sources.html#graedel2011" data-ref="graedel2011" aria-haspopup="dialog">Graedel et al., 2011</a>; <a class="cite" href="sources.html#grosse2010" data-ref="grosse2010" aria-haspopup="dialog">Grosse, 2010</a>).</li>
+    <li>In a scenario dominated by nickel-cobalt-manganese batteries, lithium demand rises 18 to 20 times between 2020 and 2050, and closed-loop recycling plays a minor but growing role (<a class="cite" href="sources.html#xu2020" data-ref="xu2020" aria-haspopup="dialog">Xu et al., 2020</a>).</li>
+    <li>Mining potentially influences 50 million km² of land, and 82% of mining areas target materials needed for renewable energy (<a class="cite" href="sources.html#sonter2020" data-ref="sonter2020" aria-haspopup="dialog">Sonter et al., 2020</a>).</li>
+    <li>Keeping nickel mining out of remaining old-growth tropical forest could cut the associated biodiversity losses about tenfold (<a class="cite" href="sources.html#sonter2023" data-ref="sonter2023" aria-haspopup="dialog">Sonter et al., 2023</a>).</li>
+  </ul>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div>
+<p>Companion to the research paper <cite>Can Renewable Energy Technologies Become Truly Renewable? Recycling, Mineral Demand, and Mining Threats to Biodiversity</cite> by Jack Zawadzki, Tulane University, December 2026.</p>
+<p>The models here are deliberately simple and meant for exploring the argument, not for forecasting. Every parameter and figure is sourced on the <a href="sources.html">sources and methods</a> page.</p>
+</div>
+<div>
+<p>Data: USGS Mineral Commodity Summaries 2026; IEA Global EV Outlook 2026; IEA PVPS Snapshot 2026; NREL PV_ICE; Argonne GREET; IEA Wind 15 MW reference turbine; Conservation International biodiversity hotspots; Natural Earth.</p>
+</div>
+</div></footer>
+</body>
+</html>

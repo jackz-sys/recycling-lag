@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recycling-lag simulator | The Recycling Lag</title>
+<meta name="description" content="Cohort material-flow model of how much renewable-energy material demand recycling can meet.">
+<meta property="og:title" content="Recycling-lag simulator | The Recycling Lag">
+<meta property="og:description" content="Cohort material-flow model of how much renewable-energy material demand recycling can meet.">
+<meta name="theme-color" content="#eef2f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='6' fill='%2315212a'/%3E%3Cpath d='M5 25C11 25 12 10 18 10' fill='none' stroke='%23e0952c' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M13 25C19 25 20 10 27 10' fill='none' stroke='%232eae9a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/vendor/d3.min.js" defer></script>
+<script src="assets/js/refs.js" defer></script>
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/pvice-data.js" defer></script>
+<script src="assets/js/model.js" defer></script>
+<script src="assets/js/presets.js" defer></script>
+<script src="assets/js/simulator.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="wordmark" href="index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 17.5C8 17.5 10 3 16.5 3" fill="none" stroke="var(--mined)" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 17.5C19 17.5 21 3 27.5 3" fill="none" stroke="var(--recycled)" stroke-width="2.4" stroke-linecap="round"/><path d="M1.5 17.5H32.5" stroke="var(--axis)" stroke-width="1.2"/></svg><span>The Recycling Lag</span></a>
+<nav class="site-nav" aria-label="Main"><a href="simulator.html" aria-current="page">Simulator</a><a href="teardown.html">Teardown</a><a href="map.html">Mining map</a><a href="sources.html">Sources and methods</a><button class="theme-toggle" type="button">Theme: auto</button></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="page-head">
+  <h1 class="page-title">Recycling-lag simulator</h1>
+  <p class="lede">Recycled supply can only come from products that have retired. This model follows every year’s products from manufacture to retirement, reuse and recycling, so you can see how growth, lifetime and recycling rates decide how much new material still has to be mined.</p>
+</div>
+<section class="preset-bar" aria-labelledby="presetTitle">
+  <div class="tiles" id="presetTiles" role="radiogroup" aria-label="Scenario"></div>
+  <div class="preset-story">
+    <div>
+      <h2 id="presetTitle">Scenario</h2>
+      <div class="prose" id="presetStory"></div>
+      <ul class="bench-list" id="benchList" aria-label="Published benchmarks shown on the charts"></ul>
+    </div>
+    <div class="panel-tools"><span class="modified" id="modifiedFlag" hidden>Modified</span><button type="button" class="btn" id="resetBtn">Reset to preset</button><button type="button" class="btn" id="copyLink">Copy link to this scenario</button></div>
+  </div>
+</section>
+<div class="sim-layout">
+  <aside class="panel sim-controls" id="controls" aria-label="Model settings"></aside>
+  <div class="sim-main">
+    <div class="stats" id="kpis" aria-live="polite"></div>
+
+    <section class="panel" aria-labelledby="supplyH">
+      <div class="panel-head">
+        <div><h2 id="supplyH">Where new material comes from</h2><p class="small">Yearly demand for new products, split into recycled and mined supply, and the amount retiring from use.</p></div>
+        <div class="panel-tools"><button type="button" class="btn" data-export="supply"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3.2-3.2M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</button></div>
+      </div>
+      <div class="legend"><span class="key"><span class="sw" style="background:var(--recycled)"></span>Recycled</span><span class="key"><span class="sw" style="background:var(--mined)"></span>Mined</span><span class="key"><span class="ln" style="background:var(--eol)"></span>Retiring from use (the most recycling could supply)</span></div>
+      <div class="chart" id="supplyChart"></div>
+      <details class="table-view"><summary>Show data table</summary><div id="supplyTable"></div></details>
+    </section>
+
+    <section class="panel" aria-labelledby="flowH">
+      <div class="panel-head">
+        <div><h2 id="flowH">Material flows in one year</h2><p class="small" id="flowSummary"></p></div>
+        <div class="panel-tools"><button type="button" class="btn" data-export="flow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3.2-3.2M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</button></div>
+      </div>
+      <div class="year-row">
+        <label for="flowYear" class="small">Year</label>
+        <input type="range" id="flowYear" min="2000" max="2070" step="1" value="2040">
+        <output id="flowYearOut" for="flowYear">2040</output>
+        <button type="button" class="btn" id="flowPlay" aria-pressed="false">Play</button>
+        <div class="seg" id="flowMode" role="group" aria-label="Scale"><button type="button" data-mode="share" aria-pressed="true">Share of demand</button><button type="button" data-mode="abs" aria-pressed="false">To scale</button></div>
+      </div>
+      <div class="chart" id="flowChart"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="panel" aria-labelledby="ratesH">
+        <div class="panel-head">
+          <div><h2 id="ratesH">Recycling rate vs recycled content</h2><p class="small">The first measures how much of what retires gets recycled. The second measures how much of what we build comes from recycling (<a class="cite" href="sources.html#graedel2011" data-ref="graedel2011" aria-haspopup="dialog">Graedel et al., 2011</a>).</p></div>
+          <div class="panel-tools"><button type="button" class="btn" data-export="rates"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3.2-3.2M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</button></div>
+        </div>
+        <div class="legend"><span class="key"><span class="ln" style="background:var(--eol)"></span>End-of-life recycling rate</span><span class="key"><span class="ln" style="background:var(--recycled)"></span>Recycled content</span><span class="key"><span class="ln" style="background:var(--ink-3)"></span>Ceiling, perfect recycling</span><span class="key"><span class="dot" style="background:var(--ink);border-radius:1px;transform:rotate(45deg);width:8px;height:8px"></span>Published result</span></div>
+        <div class="chart" id="ratesChart"></div>
+        <details class="table-view"><summary>Show data table</summary><div id="ratesTable"></div></details>
+      </section>
+
+      <section class="panel" aria-labelledby="heatH">
+        <div class="panel-head">
+          <div><h2 id="heatH">Growth and lifetime set the ceiling</h2><p class="small">With steady growth and perfect collection and recovery, the most recycled content possible for each growth rate and median lifetime. Uses this scenario’s lifetime spread and second-life settings. Click a cell to run it.</p></div>
+          <div class="panel-tools"><button type="button" class="btn" data-export="heat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3.2-3.2M8 10l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</button></div>
+        </div>
+        <div class="chart" id="heatChart"></div>
+        <div class="map-legend" id="heatLegend"></div>
+        <p class="chart-note" id="heatNow"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="notesH">
+      <h2 id="notesH">Assumptions and sources for this scenario</h2>
+      <p class="small" style="margin:6px 0 14px">The model leaves out manufacturing scrap, trade between regions, and downcycling into lower-grade uses. Demand paths are scenarios, not forecasts. Full method on the <a href="sources.html#method">sources and methods</a> page.</p>
+      <div class="notes-grid" id="notesGrid"></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div>
+<p>Companion to the research paper <cite>Can Renewable Energy Technologies Become Truly Renewable? Recycling, Mineral Demand, and Mining Threats to Biodiversity</cite> by Jack Zawadzki, Tulane University, December 2026.</p>
+<p>The models here are deliberately simple and meant for exploring the argument, not for forecasting. Every parameter and figure is sourced on the <a href="sources.html">sources and methods</a> page.</p>
+</div>
+<div>
+<p>Data: USGS Mineral Commodity Summaries 2026; IEA Global EV Outlook 2026; IEA PVPS Snapshot 2026; NREL PV_ICE; Argonne GREET; IEA Wind 15 MW reference turbine; Conservation International biodiversity hotspots; Natural Earth.</p>
+</div>
+</div></footer>
+</body>
+</html>
