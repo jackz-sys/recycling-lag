@@ -661,8 +661,8 @@
       }
       if (!lp) return;
       iso.append('text').attr('x', xc(lp.g) + 4).attr('y', yc(lp.L) - 5).attr('fill', ink)
-        .style('paint-order', 'stroke').attr('stroke', th >= 0.5 ? color(Math.min(1, th + 0.25)) : C.surface).attr('stroke-width', 3).attr('stroke-linejoin', 'round')
-        .style('font-size', '11px').style('font-weight', 650).text(Math.round(th * 100) + '%');
+        .style('paint-order', 'stroke').attr('stroke', th >= 0.5 ? 'none' : C.surface).attr('stroke-width', 3).attr('stroke-linejoin', 'round')
+        .style('font-size', '11px').style('font-weight', 700).text(Math.round(th * 100) + '%');
     });
 
     // Axes
